@@ -6388,6 +6388,45 @@
             .calendar-step-content.active {
             display: block;
             }
+            
+            /* Grades Review Sidebar Styles */
+            .grades-review-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            }
+            .grades-review-step {
+            padding: 15px 20px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            background: rgba(0, 0, 0, 0.02);
+            border: 1px solid transparent;
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+            color: var(--text-color);
+            }
+            .grades-review-step:hover {
+            background: rgba(0, 0, 0, 0.05);
+            border-color: var(--border-color);
+            }
+            .grades-review-step i {
+            margin-right: 12px;
+            width: 16px;
+            text-align: center;
+            }
+            .grades-review-step.grades-active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            }
+            .grades-review-step-content {
+            display: none;
+            }
+            .grades-review-step-content.active {
+            display: block;
+            }
             .calendar-table tbody td {
             min-height: 50px;
             }
@@ -7040,8 +7079,29 @@
 <div class="breadcrumb">
 <a href="#" data-section="dashboard">Dashboard</a> <i class="fas fa-chevron-right"></i> <span>Grades Review & INC Completion</span>
 </div>
+<h1 class="page-title">Grades Review & INC Completion</h1>
+
+<!-- Grades Review Container with Sidebar -->
+<div style="display: grid; grid-template-columns: 250px 1fr; gap: 30px; margin-top: 30px;">
+    <!-- Sidebar -->
+    <div style="background: var(--card-bg); border-radius: var(--border-radius); padding: 20px; box-shadow: var(--box-shadow); border: 1px solid var(--border-color);">
+        <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 20px; color: var(--text-color);">Review Options</h3>
+        <div class="grades-review-sidebar">
+            <div id="grades-step-1" class="grades-review-step grades-active" onclick="showGradesReview()">
+                <i class="fas fa-chart-line"></i> Grades Review
+            </div>
+            <div id="grades-step-2" class="grades-review-step" onclick="showIncCompletion()">
+                <i class="fas fa-tasks"></i> INC Completion
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Content Area -->
+    <div>
+        <!-- Grades Review Content -->
+        <div id="grades-review-step-1" class="grades-review-step-content active">
 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-<h1 class="page-title" style="margin: 0;">Grades Review & INC Completion</h1>
+<h2 style="font-size: 20px; font-weight: 600; margin: 0; color: var(--text-color);">Grades Review</h2>
 <div style="background: rgba(255, 193, 7, 0.1); padding: 8px 16px; border-radius: 20px; display: flex; align-items: center; gap: 8px;">
 <i class="fas fa-clock" style="color: var(--warning);"></i>
 <span style="font-weight: 600; color: var(--warning);">Pending: 3</span>
@@ -7141,6 +7201,12 @@
 </div>
 </div>
 </div>
+</div>
+</div>
+        </div>
+        
+        <!-- INC Completion Content -->
+        
 </div>
 </div>
 
@@ -15465,6 +15531,21 @@
       document.addEventListener('DOMContentLoaded', function() {
         showMonthlyView();
       });
+      
+      // Grades Review Sidebar Functions
+      function showGradesReview() {
+        document.querySelectorAll('.grades-review-step-content').forEach(content => content.classList.remove('active'));
+        document.querySelectorAll('.grades-review-step').forEach(step => step.classList.remove('grades-active'));
+        document.getElementById('grades-review-step-1').classList.add('active');
+        document.getElementById('grades-step-1').classList.add('grades-active');
+      }
+      
+      function showIncCompletion() {
+        document.querySelectorAll('.grades-review-step-content').forEach(content => content.classList.remove('active'));
+        document.querySelectorAll('.grades-review-step').forEach(step => step.classList.remove('grades-active'));
+        document.getElementById('grades-review-step-2').classList.add('active');
+        document.getElementById('grades-step-2').classList.add('grades-active');
+      }
 
       // Grade Concern Details Functionality
       document.addEventListener('DOMContentLoaded', function() {
@@ -15585,8 +15666,8 @@
                   </div>
 
                   <div style="display: flex; gap: 10px; justify-content: flex-end;">
-                    <button style="padding: 10px 20px; background: var(--light-gray); border: 1px solid var(--border-color); border-radius: 6px; color: var(--text-color); cursor: pointer;" onclick="alert('Request denied')">Deny Request</button>
-                    <button style="padding: 10px 20px; background: var(--primary); border: none; border-radius: 6px; color: white; cursor: pointer;" onclick="alert('Grade updated successfully!')">Approve & Update Grade</button>
+                    <button style="padding: 10px 20px; background: var(--light-gray); border: 1px solid var(--border-color); border-radius: 6px; color: var(--text-color); cursor: pointer;" onclick="alert('Request denied')">Endorse to Academic Affairs</button>
+                    <button style="padding: 10px 20px; background: var(--primary); border: none; border-radius: 6px; color: white; cursor: pointer;" onclick="alert('Grade updated successfully!')">Deny Request</button>
                   </div>
                 </div>
               `;
