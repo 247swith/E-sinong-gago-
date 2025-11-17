@@ -7,10 +7,10 @@
             <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
             <style>
             :root {        
-            --primary: #8A1B31;
-            --primary-dark: #8A1B31;
+            --primary:#147831;
+            --primary-dark:#147831;
             --primary-light: #e8f0fe;   
-            --accent: #e63946;
+            --accent: #147831;
             --secondary: #2c5530;
             --light: #f8f9fa;
             --dark: #8A1B31;
@@ -28,7 +28,7 @@
             --bg-color: #f5f7fa;
             --card-bg: white;
             --text-color: #212529;
-            --sidebar-bg: #192D57;
+            --sidebar-bg: #0d1b2a;
             --border-color: #dee2e6;
             --shadow-color: rgba(0, 0, 0, 0.08);
             --hover-color: rgba(0, 0, 0, 0.02);
@@ -6441,9 +6441,7 @@
             <!-- Sidebar -->
             <div class="sidebar" id="sidebar">
             <div class="logo" style="display: flex; flex-direction: column; align-items: center;">
-            <h1 style="font-weight: 1000; font-size: 23px">Faculty Workspace</h1>
-            <div class="photo-circle">Click to Upload Photo</div>
-            <input type="file" id="upload" style="display: none;">
+            <h1 style="font-weight: 1000; font-size: 23px">Academic Affairs</h1>
             </div>
             <hr class="sidebar-divider">
             <ul class="nav-links">
@@ -6452,10 +6450,10 @@
             </li>
             <div class="nav-category">ACADEMICS</div>
             <li class="nav-item" data-section="profile">
-            <a href="#"><i class="fas fa-user-graduate"></i> Faculty Profile</a>
+            <a href="#"><i class="fas fa-user-graduate"></i>Faculty Load Planner </a>
             </li>
             <li class="nav-item" data-section="subjects">
-            <a href="#"><i class="fas fa-book"></i> Official Class Roster</a>
+            <a href="#"><i class="fas fa-book"></i> Section Creation & Health</a>
             </li>
             <li class="nav-item" data-section="schedule">
             <a href="#"><i class="fas fa-calendar-alt"></i> Weekly Schedule of Classes</a>
@@ -6466,7 +6464,7 @@
             
             
 <li class="nav-item" data-section="grades-review">
-<a href="#"><i class="fas fa-exclamation-circle"></i> Grades Review & INC</a>
+<a href="#"><i class="fas fa-exclamation-circle"></i> Grade Review Queue</a>
 <span class="notification-badge" id="grades-review-badge">3</span>
 </li>
             
@@ -6495,6 +6493,12 @@
             <li class="nav-item" data-section="NEW">
             <a href="#"><i class="fas fa-plus-circle"></i>School Calendar</a>
             </li>
+            
+            <li class="nav-item" data-section="event">
+    <a href="#"><i class="fas fa-plus-circle"></i>Event Attendance</a>
+</li>
+            
+            
             <li class="nav-item" data-section="clearance">
             <a href="#"><i class="fas fa-file-invoice"></i> Clearance Tracker</a>
             <span class="notification-badge" id="clearance-badge">2</span>
@@ -6542,7 +6546,7 @@
             </div>
             <!-- Dashboard Section -->
             <div id="dashboard" class="content-section active">
-            <h1 class="page-title">Faculty Dashboard</h1>
+            <h1 class="page-title">Dashboard</h1>
             <span style="font-size:18px; font-weight: 100; color:lightgreen; margin-top:20px ">STUDENTS</span>
             <br><br>
             <div class="quick-actions">
@@ -6659,6 +6663,9 @@
             <a href="#" class="quick-action-btn" data-section="NEW">
             <i class="fas fa-plus-circle"></i> School Calendar
             </a>
+            
+            
+            
             
             <a href="#" class="quick-action-btn" data-section="requirements">
             <i class="fas fa-file-upload"></i> Certificates & Credentials
@@ -7082,26 +7089,28 @@
 <h1 class="page-title">Grades Review & INC Completion</h1>
 
 <!-- Grades Review Container with Sidebar -->
-<div style="display: grid; grid-template-columns: 250px 1fr; gap: 30px; margin-top: 30px;">
-    <!-- Sidebar -->
-    <div style="background: var(--card-bg); border-radius: var(--border-radius); padding: 20px; box-shadow: var(--box-shadow); border: 1px solid var(--border-color);">
-        <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 20px; color: var(--text-color);">Review Options</h3>
-        <div class="grades-review-sidebar">
-            <div id="grades-step-1" class="grades-review-step grades-active" onclick="showGradesReview()">
-                <i class="fas fa-chart-line"></i> Grades Review
-            </div>
-            <div id="grades-step-2" class="grades-review-step" onclick="showIncCompletion()">
-                <i class="fas fa-tasks"></i> INC Completion
+<div style="display: flex; gap: 0px; margin-top: 30px; position: relative;">
+    <!-- Sidebar - Fixed Left -->
+    <div style="width: 250px; flex-shrink: 0;">
+        <div style="background: var(--card-bg); border-radius: var(--border-radius); padding: 20px; box-shadow: var(--box-shadow); border: 1px solid var(--border-color); position: sticky; top: 20px;">
+            <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 20px; color: var(--text-color);">Review Options</h3>
+            <div class="grades-review-sidebar">
+                <div id="grades-step-1" class="grades-review-step grades-active" onclick="showGradesReview()">
+                    <i class="fas fa-chart-line"></i> Grades Review
+                </div>
+                <div id="grades-step-2" class="grades-review-step" onclick="showIncCompletion()">
+                    <i class="fas fa-tasks"></i> INC Completion
+                </div>
             </div>
         </div>
     </div>
     
-    <!-- Main Content Area -->
-    <div>
+    <!-- Main Content Area - Takes remaining space -->
+    <div style="flex: 1; min-width: 0;">
         <!-- Grades Review Content -->
         <div id="grades-review-step-1" class="grades-review-step-content active">
 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-<h2 style="font-size: 20px; font-weight: 600; margin: 0; color: var(--text-color);">Grades Review</h2>
+<h2 style="font-size: 20px; font-weight: 600; margin: 0; color: var(--text-color);">&nbsp;&nbsp;&nbsp;Grades Review</h2>
 <div style="background: rgba(255, 193, 7, 0.1); padding: 8px 16px; border-radius: 20px; display: flex; align-items: center; gap: 8px;">
 <i class="fas fa-clock" style="color: var(--warning);"></i>
 <span style="font-weight: 600; color: var(--warning);">Pending: 3</span>
@@ -7206,16 +7215,219 @@
         </div>
         
         <!-- INC Completion Content -->
-        
-</div>
-</div>
+        <div id="grades-review-step-2" class="grades-review-step-content">
+            <!-- Student Snapshot Section -->
+            <div style="background: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--border-radius); padding: 20px; margin-bottom: 20px; box-shadow: var(--box-shadow);">
+                <div style="color: var(--gray); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;">STUDENT SNAPSHOT</div>
+                <h2 style="font-size: 20px; font-weight: 700; margin: 0 0 8px 0; color: var(--text-color);">UA202300182 · Paulo D. Dela Cruz</h2>
+                <p style="font-size: 13px; color: var(--gray); margin: 0 0 15px 0;">BSIT-B · Antipolo Campus · AY 2025–2026 · First Trimester</p>
+                
+                <div style="display: flex; gap: 12px; align-items: center;">
+                    <div style="background: rgba(220, 53, 69, 0.1); padding: 8px 16px; border-radius: 20px; display: flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-circle" style="color: var(--danger); font-size: 8px;"></i>
+                        <span style="font-weight: 600; color: var(--danger); font-size: 13px;">INC subjects: 3</span>
+                    </div>
+                    <div style="background: rgba(40, 167, 69, 0.1); padding: 8px 16px; border-radius: 20px; display: flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-circle" style="color: var(--success); font-size: 8px;"></i>
+                        <span style="font-weight: 600; color: var(--success); font-size: 13px;">Active requests: 1</span>
+                    </div>
+                </div>
+            </div>
 
-            
-            
-            
-            
-            
-            
+            <!-- Policy Summary Section -->
+            <div style="background: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--border-radius); padding: 20px; margin-bottom: 20px; box-shadow: var(--box-shadow);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <div>
+                        <div style="color: var(--gray); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;">POLICY SUMMARY</div>
+                        <h3 style="font-size: 18px; font-weight: 700; margin: 0; color: var(--text-color);">INC Completion Rules</h3>
+                    </div>
+                    <p style="font-size: 13px; color: var(--gray); margin: 0; text-align: right;">INC = missed final exam only.</p>
+                </div>
+                
+                <!-- Policy Cards Grid -->
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;">
+                    <!-- Card 1 -->
+                    <div style="background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 8px; padding: 16px;">
+                        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+                            <div style="background: var(--primary); color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px;">1</div>
+                            <h4 style="font-size: 13px; font-weight: 700; margin: 0; color: var(--text-color);">When is an INC given?</h4>
+                        </div>
+                        <p style="font-size: 12px; color: var(--gray); line-height: 1.5; margin: 0;">
+
+A student receives an INC (Incomplete) grade only if he or she fails to take the scheduled final exam for the subject. No other reason qualifies for an INC.</p>
+                    </div>
+                    
+                    <!-- Card 2 -->
+                    <div style="background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 8px; padding: 16px;">
+                        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+                            <div style="background: var(--primary); color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px;">2</div>
+                            <h4 style="font-size: 13px; font-weight: 700; margin: 0; color: var(--text-color);">10-Day Grace Period</h4>
+                        </div>
+                        <p style="font-size: 12px; color: var(--gray); line-height: 1.5; margin: 0;">Students are given <strong style="color: var(--text-color);">10 days</strong>  from the final exam date to initiate the INC completion process.
+Failure to do so will result in the Final Exam score being recorded as zero, and the student’s final grade will be recomputed accordingly, following college policy.</p>
+                    </div>
+                    
+                    <!-- Card 3 -->
+                    <div style="background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 8px; padding: 16px;">
+                        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+                            <div style="background: var(--primary); color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px;">3</div>
+                            <h4 style="font-size: 13px; font-weight: 700; margin: 0; color: var(--text-color);">Special final Exam</h4>
+                        </div>
+                        <p style="font-size: 12px; color: var(--gray); line-height: 1.5; margin: 0;">
+If you process your INC within the <strong style="color: var(--text-color);">10 days</strong> period, you will be allowed to take a special final exam administered through the Academic Affairs Office.</p>
+                    </div>
+                    
+                    <!-- Card 4 -->
+                    <div style="background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 8px; padding: 16px;">
+                        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+                            <div style="background: var(--primary); color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px;">4</div>
+                            <h4 style="font-size: 13px; font-weight: 700; margin: 0; color: var(--text-color);">15% deduction</h4>
+                        </div>
+                        <p style="font-size: 12px; color: var(--gray); line-height: 1.5; margin: 0;">Your special exam score will be computed with a <strong style="color: var(--text-color);">15% deduction</strong> before grade computation: net score = raw score × <strong style="color: var(--text-color);">0.85</strong>.</p>
+                    </div>
+                </div>
+                </div>
+                
+            <h1 class="page-title" style="margin-top: 0; padding-top: 0; display: none;">INC Completion</h1>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; display: none;">
+                <h2 style="font-size: 20px; font-weight: 600; margin: 0; color: var(--text-color); display: none;">INC Completion</h2>
+                <div style="background: rgba(33, 150, 243, 0.1); padding: 8px 16px; border-radius: 20px; display: flex; align-items: center; gap: 8px;">
+                    <i class="fas fa-exclamation-circle" style="color: #2196F3;"></i>
+                    <span style="font-weight: 600; color: #2196F3;">3 INC Subjects</span>
+                </div>
+            </div>
+
+            <div class="card" style="padding: 0; overflow: hidden;">
+                <div style="display: grid; grid-template-columns: 70% 30%; height: 600px;">
+                    <!-- Left Panel - INC Content & Table -->
+                    <div style="padding: 20px; overflow-y: auto; background-color: var(--card-bg); border-right: 1px solid var(--border-color); max-height: 600px;">
+      
+                        
+                        <!-- Subjects with INC Grade -->
+                        <div>
+                          <p style="font-size: 11px; color: var(--gray); margin-bottom: 12px;">INC SUBJECTS</p>
+                            <h2 style="font-size: 14px; font-weight: 600; margin-bottom: 8px; color: var(--text-color);">Subjects with INC grade</h2>
+                            
+                            <!-- INC Subjects Table -->
+                            <div style="background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden;">
+                                <table style="width: 100%; border-collapse: collapse;">
+                                    <thead>
+                                        <tr style="background: var(--table-header-bg);">
+                                            <th style="padding: 10px 12px; text-align: left; font-weight: 600; color: var(--gray); font-size: 11px; border-bottom: 1px solid var(--border-color);">Subject</th>
+                                            <th style="padding: 10px 12px; text-align: left; font-weight: 600; color: var(--gray); font-size: 11px; border-bottom: 1px solid var(--border-color);">Section</th>
+                                            <th style="padding: 10px 12px; text-align: center; font-weight: 600; color: var(--gray); font-size: 11px; border-bottom: 1px solid var(--border-color);">Final Exam</th>
+                                            <th style="padding: 10px 12px; text-align: center; font-weight: 600; color: var(--gray); font-size: 11px; border-bottom: 1px solid var(--border-color);">Days Left</th>
+                                            <th style="padding: 10px 12px; text-align: center; font-weight: 600; color: var(--gray); font-size: 11px; border-bottom: 1px solid var(--border-color);">Status</th>
+                                            <th style="padding: 10px 12px; text-align: center; font-weight: 600; color: var(--gray); font-size: 11px; border-bottom: 1px solid var(--border-color);">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- OLIM2 Subject Row -->
+                                        <tr style="border-bottom: 1px solid var(--border-color); transition: background-color 0.2s;">
+                                            <td style="padding: 10px 12px;">
+                                                <div style="font-weight: 600; color: var(--text-color); margin-bottom: 2px; font-size: 12px;">OLIM2</div>
+                                                <div style="font-size: 10px; color: var(--gray);">Integrative Programming 2</div>
+                                            </td>
+                                            <td style="padding: 10px 12px;">
+                                                <div style="font-size: 11px; color: var(--text-color);">LFAU311E078</div>
+                                            </td>
+                                            <td style="padding: 10px 12px; text-align: center;">
+                                                <div style="font-size: 11px; color: var(--text-color);">Nov 10, 2025</div>
+                                            </td>
+                                            <td style="padding: 10px 12px; text-align: center;">
+                                                <div style="background: rgba(33, 150, 243, 0.1); color: #2196F3; padding: 4px 10px; border-radius: 12px; font-size: 10px; font-weight: 600; display: inline-block;">
+                                                    3
+                                                </div>
+                                            </td>
+                                            <td style="padding: 10px 12px; text-align: center;">
+                                                <div style="background: rgba(33, 150, 243, 0.1); color: #2196F3; padding: 4px 10px; border-radius: 12px; font-size: 10px; font-weight: 600; display: inline-block;">
+                                                    Open (within 10 days)
+                                                </div>
+                                            </td>
+                                            <td style="padding: 10px 12px; text-align: center;">
+                                                <button onclick="showIncSubjectDetail('OLIM2')" style="background: #2196F3; color: white; border: none; padding: 8px 16px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer;">
+                                                    Start INC Completion
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        
+                                        <!-- OLSIA1 Subject Row -->
+                                        <tr style="border-bottom: 1px solid var(--border-color); transition: background-color 0.2s; opacity: 0.6;">
+                                            <td style="padding: 10px 12px;">
+                                                <div style="font-weight: 600; color: var(--text-color); margin-bottom: 2px; font-size: 12px;">OLSIA1</div>
+                                                <div style="font-size: 10px; color: var(--gray);">Systems Integration & Architecture</div>
+                                            </td>
+                                            <td style="padding: 10px 12px;">
+                                                <div style="font-size: 11px; color: var(--text-color);">LFAU311E078</div>
+                                            </td>
+                                            <td style="padding: 10px 12px; text-align: center;">
+                                                <div style="font-size: 11px; color: var(--text-color);">Nov 03, 2025</div>
+                                            </td>
+                                            <td style="padding: 10px 12px; text-align: center;">
+                                                <div style="background: rgba(158, 158, 158, 0.1); color: #9e9e9e; padding: 4px 10px; border-radius: 12px; font-size: 10px; font-weight: 600; display: inline-block;">
+                                                    0
+                                                </div>
+                                            </td>
+                                            <td style="padding: 10px 12px; text-align: center;">
+                                                <div style="background: rgba(158, 158, 158, 0.1); color: #9e9e9e; padding: 4px 10px; border-radius: 12px; font-size: 10px; font-weight: 600; display: inline-block;">
+                                                    Expired
+                                                </div>
+                                            </td>
+                                            <td style="padding: 10px 12px; text-align: center;">
+                                                <button disabled style="background: #9e9e9e; color: white; border: none; padding: 8px 16px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: not-allowed; opacity: 0.6;">
+                                                    Expired
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        
+                                        <!-- OLSP2 Subject Row -->
+                                        <tr style="border-bottom: 1px solid var(--border-color); transition: background-color 0.2s;">
+                                            <td style="padding: 10px 12px;">
+                                                <div style="font-weight: 600; color: var(--text-color); margin-bottom: 2px; font-size: 12px;">OLSP2</div>
+                                                <div style="font-size: 10px; color: var(--gray);">Systems Project 2</div>
+                                            </td>
+                                            <td style="padding: 10px 12px;">
+                                                <div style="font-size: 11px; color: var(--text-color);">LFAU311E078</div>
+                                            </td>
+                                            <td style="padding: 10px 12px; text-align: center;">
+                                                <div style="font-size: 11px; color: var(--text-color);">Nov 13, 2025</div>
+                                            </td>
+                                            <td style="padding: 10px 12px; text-align: center;">
+                                                <div style="background: rgba(255, 193, 7, 0.1); color: var(--warning); padding: 4px 10px; border-radius: 12px; font-size: 10px; font-weight: 600; display: inline-block;">
+                                                    6
+                                                </div>
+                                            </td>
+                                            <td style="padding: 10px 12px; text-align: center;">
+                                                <div style="background: rgba(33, 150, 243, 0.1); color: #2196F3; padding: 4px 10px; border-radius: 12px; font-size: 10px; font-weight: 600; display: inline-block;">
+                                                    Request Submitted
+                                                </div>
+                                            </td>
+                                            <td style="padding: 10px 12px; text-align: center;">
+                                                <button onclick="showIncSubjectDetail('OLSP2')" style="background: #2196F3; color: white; border: none; padding: 8px 16px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer;">
+                                                    View Request
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Panel - Subject Details -->
+                    <div id="inc-subject-details" style="padding: 20px; overflow-y: auto; background-color: var(--background);">
+                        <div style="text-align: center; color: var(--gray); padding: 40px 20px;">
+                            <i class="fas fa-hand-pointer" style="font-size: 48px; opacity: 0.3; margin-bottom: 15px;"></i>
+                            <p style="font-size: 13px; margin: 0;">Click a subject to view INC subject with grade details</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        </div>
+        </div>
+
             <!-- Prospectus Section -->
             <div id="prospectus" class="content-section">
             <div class="breadcrumb">
@@ -9421,7 +9633,7 @@
         <!-- Main Calendar Content Area -->
         <div>
             <!-- 1st Trimester Content -->
-            <table style="border-collapse: collapse; font-size">
+            <table style="border-collapse: collapse; font-size: 14px;">
             <thead>
     <tr style="background: var(--table-header-bg);">
         <th style="width: 15%; padding: 5px; text-align: left; border: 1px solid var(--border-color); font-weight: 100;background-color:
@@ -9665,7 +9877,7 @@
             <div id="calendar-step-2" class="calendar-step-content">
                 <div style="background: var(--card-bg); border-radius: var(--border-radius); padding: 25px; box-shadow: var(--box-shadow); border: 1px solid var(--border-color);">
                     <h2 style="font-size: 20px; font-weight: 600; margin-bottom: 20px; color: var(--text-color);">2nd Trimester Academic Period</h2>
-                    <div style="overflow-x: auto;"><table style="border-collapse: collapse; font-size" class="calendar-table">
+                    <div style="overflow-x: auto;"><table style="border-collapse: collapse; font-size: 14px;" class="calendar-table">
         
                             <thead>
                                 <tr style="background: var(--table-header-bg);">
@@ -9958,6 +10170,270 @@
                             </tbody>
                         </table>
                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Event Attendance Section -->
+<div id="event" class="content-section">
+    <div class="breadcrumb">
+        <a href="#" data-section="dashboard">Dashboard</a> <i class="fas fa-chevron-right"></i> <span>Event Attendance</span>
+    </div>
+    
+    <div style="margin-bottom: 10px; color: var(--gray); font-size: 13px;">
+        Required events · Attendance compliance · Campus-wide activities
+    </div>
+    
+    <div style="display: grid; grid-template-columns: 1fr 380px; gap: 20px; margin-top: 20px;">
+        <!-- Left Column -->
+        <div>
+            <!-- Filters Section -->
+            <div style="background: var(--card-bg); border-radius: var(--border-radius); padding: 20px; box-shadow: var(--box-shadow); border: 1px solid var(--border-color); margin-bottom: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <div>
+                        <div style="color: var(--gray); font-size: 11px; text-transform: uppercase; margin-bottom: 5px;">FILTERS</div>
+                        <h3 style="font-size: 16px; font-weight: 600; color: var(--text-color); margin: 0;">Event & Faculty Filters</h3>
+                    </div>
+                    <button style="padding: 6px 12px; background: transparent; border: 1px solid var(--border-color); border-radius: 4px; cursor: pointer; color: var(--text-color); font-size: 13px;">Reset</button>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                    <div>
+                        <label style="display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; color: var(--text-color);">Campus</label>
+                        <select style="width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 4px; background: var(--card-bg); color: var(--text-color); font-size: 13px;">
+                            <option>All campuses</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; color: var(--text-color);">Event Type</label>
+                        <select style="width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 4px; background: var(--card-bg); color: var(--text-color); font-size: 13px;">
+                            <option>All types</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; color: var(--text-color);">Compliance Status</label>
+                        <select style="width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 4px; background: var(--card-bg); color: var(--text-color); font-size: 13px;">
+                            <option>All statuses</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; color: var(--text-color);">Search event or faculty name</label>
+                    <input type="text" placeholder="e.g., General Faculty Assembly, Juan Dela Cruz" style="width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 4px; background: var(--card-bg); color: var(--text-color); font-size: 13px;">
+                </div>
+                
+                <div style="display: flex; gap: 10px;">
+                    <button style="padding: 8px 20px; background: #4285f4; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: 500;">Apply Filters</button>
+                    <button style="padding: 8px 20px; background: transparent; border: 1px solid var(--border-color); border-radius: 4px; cursor: pointer; color: var(--text-color); font-size: 13px;">Export Summary</button>
+                </div>
+            </div>
+            
+            <!-- Event Log Table -->
+            <div style="background: var(--card-bg); border-radius: var(--border-radius); padding: 20px; box-shadow: var(--box-shadow); border: 1px solid var(--border-color);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <div>
+                        <div style="color: var(--gray); font-size: 11px; text-transform: uppercase; margin-bottom: 5px;">REQUIRED EVENTS</div>
+                        <h3 style="font-size: 16px; font-weight: 600; color: var(--text-color); margin: 0;">My Event Attendance Log</h3>
+                    </div>
+                    <button style="padding: 8px 16px; background: #000; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 13px;">+ Add Event</button>
+                </div>
+                
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                        <thead>
+                            <tr style="border-bottom: 2px solid var(--border-color);">
+                                <th style="padding: 10px 8px; text-align: left; font-weight: 600; color: var(--text-color);">Event</th>
+                                <th style="padding: 10px 8px; text-align: left; font-weight: 600; color: var(--text-color);">Schedule</th>
+                                <th style="padding: 10px 8px; text-align: left; font-weight: 600; color: var(--text-color);">Campus</th>
+                                <th style="padding: 10px 8px; text-align: left; font-weight: 600; color: var(--text-color);">Type</th>
+                                <th style="padding: 10px 8px; text-align: left; font-weight: 600; color: var(--text-color);">Required</th>
+                                <th style="padding: 10px 8px; text-align: left; font-weight: 600; color: var(--text-color);">Status</th>
+                                <th style="padding: 10px 8px; text-align: left; font-weight: 600; color: var(--text-color);">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 12px 8px;">
+                                    <div style="font-weight: 500; color: var(--text-color);">General Faculty Assembly</div>
+                                    <div style="font-size: 11px; color: var(--gray);">All colleges · AY 2025-2026 T1</div>
+                                </td>
+                                <td style="padding: 12px 8px;">
+                                    <div style="color: var(--text-color);">Aug 10, 2025</div>
+                                    <div style="font-size: 11px; color: var(--gray);">8:00 AM – 12:00</div>
+                                </td>
+                                <td style="padding: 12px 8px; color: var(--text-color);">Antipolo</td>
+                                <td style="padding: 12px 8px; color: var(--text-color);">Institutional</td>
+                                <td style="padding: 12px 8px;">
+                                    <span style="padding: 4px 8px; background: #e8f5e9; color: #2e7d32; border-radius: 4px; font-size: 11px; font-weight: 500;">Required</span>
+                                </td>
+                                <td style="padding: 12px 8px;">
+                                    <span style="padding: 4px 8px; background: #e8f5e9; color: #2e7d32; border-radius: 4px; font-size: 11px; font-weight: 500;">Present</span>
+                                </td>
+                                <td style="padding: 12px 8px;">
+                                    <button style="padding: 4px 10px; background: transparent; border: 1px solid var(--border-color); border-radius: 4px; cursor: pointer; color: var(--text-color); font-size: 11px;">View Attendance</button>
+                                </td>
+                            </tr>
+                            
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 12px 8px;">
+                                    <div style="font-weight: 500; color: var(--text-color);">Midterm Examination Proctoring</div>
+                                    <div style="font-size: 11px; color: var(--gray);">College-wide · CCS / COE</div>
+                                </td>
+                                <td style="padding: 12px 8px;">
+                                    <div style="color: var(--text-color);">Sep 05, 2025</div>
+                                    <div style="font-size: 11px; color: var(--gray);">8:00 AM – 5:00 PM</div>
+                                </td>
+                                <td style="padding: 12px 8px; color: var(--text-color);">Cainta</td>
+                                <td style="padding: 12px 8px; color: var(--text-color);">Academic</td>
+                                <td style="padding: 12px 8px;">
+                                    <span style="padding: 4px 8px; background: #e8f5e9; color: #2e7d32; border-radius: 4px; font-size: 11px; font-weight: 500;">Required</span>
+                                </td>
+                                <td style="padding: 12px 8px;">
+                                    <span style="padding: 4px 8px; background: #fff3e0; color: #ef6c00; border-radius: 4px; font-size: 11px; font-weight: 500;">Pending log</span>
+                                </td>
+                                <td style="padding: 12px 8px;">
+                                    <button style="padding: 4px 10px; background: transparent; border: 1px solid var(--border-color); border-radius: 4px; cursor: pointer; color: var(--text-color); font-size: 11px;">Mark Attendance</button>
+                                </td>
+                            </tr>
+                            
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 12px 8px;">
+                                    <div style="font-weight: 500; color: var(--text-color);">Outcomes-Based Syllabus Workshop</div>
+                                    <div style="font-size: 11px; color: var(--gray);">New & returning faculty</div>
+                                </td>
+                                <td style="padding: 12px 8px;">
+                                    <div style="color: var(--text-color);">Aug 22, 2025</div>
+                                    <div style="font-size: 11px; color: var(--gray);">1:00 PM – 5:00 PM</div>
+                                </td>
+                                <td style="padding: 12px 8px; color: var(--text-color);">Antipolo</td>
+                                <td style="padding: 12px 8px; color: var(--text-color);">Training</td>
+                                <td style="padding: 12px 8px;">
+                                    <span style="padding: 4px 8px; background: #e8f5e9; color: #2e7d32; border-radius: 4px; font-size: 11px; font-weight: 500;">Required</span>
+                                </td>
+                                <td style="padding: 12px 8px;">
+                                    <span style="padding: 4px 8px; background: #ffebee; color: #c62828; border-radius: 4px; font-size: 11px; font-weight: 500;">Absent (no excuse)</span>
+                                </td>
+                                <td style="padding: 12px 8px;">
+                                    <button style="padding: 4px 10px; background: transparent; border: 1px solid var(--border-color); border-radius: 4px; cursor: pointer; color: var(--text-color); font-size: 11px;">Submit Explanation</button>
+                                </td>
+                            </tr>
+                            
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 12px 8px;">
+                                    <div style="font-weight: 500; color: var(--text-color);">Wellness & Care Seminar</div>
+                                    <div style="font-size: 11px; color: var(--gray);">Psychological / Emotional Awareness</div>
+                                </td>
+                                <td style="padding: 12px 8px;">
+                                    <div style="color: var(--text-color);">Aug 30, 2025</div>
+                                    <div style="font-size: 11px; color: var(--gray);">2:00 PM – 4:00 PM</div>
+                                </td>
+                                <td style="padding: 12px 8px; color: var(--text-color);">Binangonan</td>
+                                <td style="padding: 12px 8px; color: var(--text-color);">Wellness</td>
+                                <td style="padding: 12px 8px;">
+                                    <span style="padding: 4px 8px; background: #e8f5e9; color: #2e7d32; border-radius: 4px; font-size: 11px; font-weight: 500;">Required</span>
+                                </td>
+                                <td style="padding: 12px 8px;">
+                                    <span style="padding: 4px 8px; background: #e8f5e9; color: #2e7d32; border-radius: 4px; font-size: 11px; font-weight: 500;">Present (excused late)</span>
+                                </td>
+                                <td style="padding: 12px 8px;">
+                                    <button style="padding: 4px 10px; background: transparent; border: 1px solid var(--border-color); border-radius: 4px; cursor: pointer; color: var(--text-color); font-size: 11px;">View Details</button>
+                                </td>
+                            </tr>
+                            
+                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                <td style="padding: 12px 8px;">
+                                    <div style="font-weight: 500; color: var(--text-color);">New Students Orientation</div>
+                                    <div style="font-size: 11px; color: var(--gray);">First year & transferees</div>
+                                </td>
+                                <td style="padding: 12px 8px;">
+                                    <div style="color: var(--text-color);">Jul 25, 2025</div>
+                                    <div style="font-size: 11px; color: var(--gray);">8:00 AM – 11:00 AM</div>
+                                </td>
+                                <td style="padding: 12px 8px; color: var(--text-color);">Taytay</td>
+                                <td style="padding: 12px 8px; color: var(--text-color);">Orientation</td>
+                                <td style="padding: 12px 8px;">
+                                    <span style="padding: 4px 8px; background: #e8f5e9; color: #2e7d32; border-radius: 4px; font-size: 11px; font-weight: 500;">Required</span>
+                                </td>
+                                <td style="padding: 12px 8px;">
+                                    <span style="padding: 4px 8px; background: #e8f5e9; color: #2e7d32; border-radius: 4px; font-size: 11px; font-weight: 500;">Present</span>
+                                </td>
+                                <td style="padding: 12px 8px;">
+                                    <button style="padding: 4px 10px; background: transparent; border: 1px solid var(--border-color); border-radius: 4px; cursor: pointer; color: var(--text-color); font-size: 11px;">View Attendance</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Column -->
+        <div>
+            <!-- Compliance Snapshot -->
+            <div style="background: var(--card-bg); border-radius: var(--border-radius); padding: 20px; box-shadow: var(--box-shadow); border: 1px solid var(--border-color); margin-bottom: 20px;">
+                <div style="color: var(--gray); font-size: 11px; text-transform: uppercase; margin-bottom: 5px;">MY COMPLIANCE SNAPSHOT</div>
+                <h3 style="font-size: 16px; font-weight: 600; color: var(--text-color); margin: 0 0 15px 0;">Overall Event Attendance</h3>
+                
+                <div style="font-size: 36px; font-weight: 700; color: var(--text-color); margin-bottom: 8px;">92%</div>
+                <div style="width: 100%; height: 8px; background: #e0e0e0; border-radius: 4px; margin-bottom: 8px; overflow: hidden;">
+                    <div style="width: 92%; height: 100%; background: linear-gradient(90deg, #4caf50, #8bc34a); border-radius: 4px;"></div>
+                </div>
+                <div style="font-size: 11px; color: var(--gray); margin-bottom: 20px;">Required events attended ÷ total required for this term.</div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 15px;">
+                    <div>
+                        <div style="color: var(--gray); font-size: 11px; margin-bottom: 4px;">REQUIRED</div>
+                        <div style="font-size: 24px; font-weight: 600; color: var(--text-color);">12</div>
+                    </div>
+                    <div>
+                        <div style="color: var(--gray); font-size: 11px; margin-bottom: 4px;">ATTENDED</div>
+                        <div style="font-size: 24px; font-weight: 600; color: var(--text-color);">11</div>
+                    </div>
+                    <div>
+                        <div style="color: var(--gray); font-size: 11px; margin-bottom: 4px;">EXCUSED</div>
+                        <div style="font-size: 24px; font-weight: 600; color: var(--text-color);">1</div>
+                    </div>
+                </div>
+                
+                <div style="font-size: 11px; color: var(--gray); border-top: 1px solid var(--border-color); padding-top: 12px;">
+                    For detailed campus-wide analytics, refer to the Student Affairs / President dashboards.
+                </div>
+            </div>
+            
+            <!-- Upcoming Events -->
+            <div style="background: var(--card-bg); border-radius: var(--border-radius); padding: 20px; box-shadow: var(--box-shadow); border: 1px solid var(--border-color);">
+                <div style="color: var(--gray); font-size: 11px; text-transform: uppercase; margin-bottom: 5px;">UPCOMING</div>
+                <h3 style="font-size: 16px; font-weight: 600; color: var(--text-color); margin: 0 0 15px 0;">Next Required Events</h3>
+                
+                <div style="margin-bottom: 12px; padding: 12px; background: var(--hover-color); border-radius: 6px; border-left: 3px solid #ff9800;">
+                    <div style="font-weight: 500; color: var(--text-color); margin-bottom: 4px;">Campus Academic Convocation</div>
+                    <div style="font-size: 11px; color: var(--gray); margin-bottom: 6px;">Sep 18, 2025 · 8:00 AM – 11:00 AM · Antipolo</div>
+                    <span style="padding: 3px 8px; background: #fff3e0; color: #ef6c00; border-radius: 4px; font-size: 10px; font-weight: 500;">Pending</span>
+                </div>
+                
+                <div style="margin-bottom: 12px; padding: 12px; background: var(--hover-color); border-radius: 6px; border-left: 3px solid #4caf50;">
+                    <div style="font-weight: 500; color: var(--text-color); margin-bottom: 4px;">SAF & Discipline Orientation</div>
+                    <div style="font-size: 11px; color: var(--gray); margin-bottom: 6px;">Sep 22, 2025 · 1:00 PM – 3:00 PM · Cainta</div>
+                    <span style="padding: 3px 8px; background: #e8f5e9; color: #2e7d32; border-radius: 4px; font-size: 10px; font-weight: 500;">Required</span>
+                </div>
+                
+                <div style="margin-bottom: 15px; padding: 12px; background: var(--hover-color); border-radius: 6px; border-left: 3px solid #4caf50;">
+                    <div style="font-weight: 500; color: var(--text-color); margin-bottom: 4px;">Wellness & Care: Mental Health</div>
+                    <div style="font-size: 11px; color: var(--gray); margin-bottom: 6px;">Sep 30, 2025 · 2:00 PM – 4:00 PM · Binangonan</div>
+                    <span style="padding: 3px 8px; background: #e8f5e9; color: #2e7d32; border-radius: 4px; font-size: 10px; font-weight: 500;">Required</span>
+                </div>
+                
+                <div style="border-top: 1px solid var(--border-color); padding-top: 12px;">
+                    <div style="font-size: 12px; font-weight: 600; color: var(--text-color); margin-bottom: 8px;">Reminders</div>
+                    <ul style="margin: 0; padding-left: 18px; font-size: 11px; color: var(--gray); line-height: 1.6;">
+                        <li style="margin-bottom: 6px;">Attendance recorded from gateway tap logs and event QR codes.</li>
+                        <li style="margin-bottom: 6px;">Excuse letters are submitted through the Faculty Workspace > Requests.</li>
+                        <li style="margin-bottom: 6px;">For discrepancies, coordinate with Student Affairs or your Campus Coordinator.</li>
+                    </ul>
                 </div>
             </div>
         </div>
@@ -15533,18 +16009,336 @@
       });
       
       // Grades Review Sidebar Functions
-      function showGradesReview() {
+      
+      // Generate INC Completion HTML - Define this first before using it
+      // Removed incCompletionHtml function - now using static HTML div
+      /*
+      window.incCompletionHtml = function incCompletionHtml() {
+        return `
+          <div style="width:100%; margin-bottom: 25px;">
+            <h2 style="font-size: 20px; font-weight: 600; margin-bottom: 8px; color: var(--text-color);">INC Completion Rules</h2>
+            <p style="font-size: 14px; color: var(--gray); margin-bottom: 20px;">INC = missed final exam only.</p>
+            
+            <!-- Policy Cards -->
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 25px;">
+              <!-- Card 1 -->
+              <div style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 8px; padding: 20px;">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+                  <div style="background: var(--primary); color: white; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;">1</div>
+                  <h3 style="font-size: 14px; font-weight: 600; margin: 0; color: var(--text-color);">When do you get INC?</h3>
+                </div>
+                <p style="font-size: 13px; color: var(--gray); line-height: 1.6; margin: 0;">You receive an INC only if you did not take the scheduled final exam for this subject.</p>
+              </div>
+              
+              <!-- Card 2 -->
+              <div style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 8px; padding: 20px;">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+                  <div style="background: var(--primary); color: white; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;">2</div>
+                  <h3 style="font-size: 14px; font-weight: 600; margin: 0; color: var(--text-color);">10-day grace period</h3>
+                </div>
+                <p style="font-size: 13px; color: var(--gray); line-height: 1.6; margin: 0;">You have <strong style="color: var(--text-color);">10 days</strong> from the final exam date to start your INC completion. After this, requests are automatically closed following college policy.</p>
+              </div>
+              
+              <!-- Card 3 -->
+              <div style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 8px; padding: 20px;">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+                  <div style="background: var(--primary); color: white; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;">3</div>
+                  <h3 style="font-size: 14px; font-weight: 600; margin: 0; color: var(--text-color);">Special final exam</h3>
+                </div>
+                <p style="font-size: 13px; color: var(--gray); line-height: 1.6; margin: 0;">If you complete the process within 10 days, you may take a <strong style="color: var(--text-color);">special final exam</strong> scheduled by your instructor.</p>
+              </div>
+              
+              <!-- Card 4 -->
+              <div style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 8px; padding: 20px;">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+                  <div style="background: var(--primary); color: white; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;">4</div>
+                  <h3 style="font-size: 14px; font-weight: 600; margin: 0; color: var(--text-color);">15% deduction</h3>
+                </div>
+                <p style="font-size: 13px; color: var(--gray); line-height: 1.6; margin: 0;">Your special exam score will be computed with a <strong style="color: var(--danger);">15% deduction</strong> before grade computation: net score = raw score × <strong>0.85</strong>.</p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Subjects with INC Grade -->
+          <div>
+            <h2 style="font-size: 20px; font-weight: 600; margin-bottom: 15px; color: var(--text-color);">Subjects with INC grade</h2>
+            <p style="font-size: 14px; color: var(--gray); margin-bottom: 20px;">Review your subjects with INC grades and complete them within the 10-day period.</p>
+            
+            <!-- INC Subjects Table -->
+            <div style="background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden;">
+              <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                  <tr style="background: var(--table-header-bg);">
+                    <th style="padding: 14px 18px; text-align: left; font-weight: 600; color: var(--gray); font-size: 14px; border-bottom: 1px solid var(--border-color);">Subject</th>
+                    <th style="padding: 14px 18px; text-align: left; font-weight: 600; color: var(--gray); font-size: 14px; border-bottom: 1px solid var(--border-color);">Section</th>
+                    <th style="padding: 14px 18px; text-align: left; font-weight: 600; color: var(--gray); font-size: 14px; border-bottom: 1px solid var(--border-color);">Final Exam</th>
+                    <th style="padding: 14px 18px; text-align: center; font-weight: 600; color: var(--gray); font-size: 14px; border-bottom: 1px solid var(--border-color);">Days Left</th>
+                    <th style="padding: 14px 18px; text-align: center; font-weight: 600; color: var(--gray); font-size: 14px; border-bottom: 1px solid var(--border-color);">Status</th>
+                    <th style="padding: 14px 18px; text-align: center; font-weight: 600; color: var(--gray); font-size: 14px; border-bottom: 1px solid var(--border-color);">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- OLIM2 Subject Row -->
+                  <tr style="border-bottom: 1px solid var(--border-color); transition: background-color 0.2s;">
+                    <td style="padding: 14px 18px;">
+                      <div style="font-weight: 600; color: var(--text-color); margin-bottom: 4px;">OLIM2</div>
+                      <div style="font-size: 13px; color: var(--gray);">Integrative Programming 2</div>
+                    </td>
+                    <td style="padding: 14px 18px;">
+                      <div style="font-size: 14px; color: var(--text-color);">LFAU311E078</div>
+                    </td>
+                    <td style="padding: 14px 18px;">
+                      <div style="font-size: 14px; color: var(--text-color);">Nov 10, 2025</div>
+                    </td>
+                    <td style="padding: 14px 18px; text-align: center;">
+                      <div style="background: rgba(33, 150, 243, 0.1); color: #2196F3; padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; display: inline-block;">
+                        <i class="fas fa-clock"></i> 3
+                      </div>
+                    </td>
+                    <td style="padding: 14px 18px; text-align: center;">
+                      <div style="background: rgba(33, 150, 243, 0.1); color: #2196F3; padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; display: inline-block;">
+                        Open (within 10 days)
+                      </div>
+                    </td>
+                    <td style="padding: 14px 18px; text-align: center;">
+                      <button style="background: var(--primary); color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; transition: all 0.3s ease;">
+                        <i class="fas fa-play"></i> Start INC Completion
+                      </button>
+                    </td>
+                  </tr>
+                  
+                  <!-- OLSIA1 Subject Row -->
+                  <tr style="border-bottom: 1px solid var(--border-color); transition: background-color 0.2s; opacity: 0.6;">
+                    <td style="padding: 14px 18px;">
+                      <div style="font-weight: 600; color: var(--text-color); margin-bottom: 4px;">OLSIA1</div>
+                      <div style="font-size: 13px; color: var(--gray);">Systems Integration & Architecture</div>
+                    </td>
+                    <td style="padding: 14px 18px;">
+                      <div style="font-size: 14px; color: var(--text-color);">LFAU311E078</div>
+                    </td>
+                    <td style="padding: 14px 18px;">
+                      <div style="font-size: 14px; color: var(--text-color);">Nov 03, 2025</div>
+                    </td>
+                    <td style="padding: 14px 18px; text-align: center;">
+                      <div style="background: rgba(158, 158, 158, 0.1); color: #9e9e9e; padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; display: inline-block;">
+                        0
+                      </div>
+                    </td>
+                    <td style="padding: 14px 18px; text-align: center;">
+                      <div style="background: rgba(158, 158, 158, 0.1); color: #9e9e9e; padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; display: inline-block;">
+                        Expired
+                      </div>
+                    </td>
+                    <td style="padding: 14px 18px; text-align: center;">
+                      <button disabled style="background: var(--light-gray); color: var(--gray); border: none; padding: 8px 16px; border-radius: 6px; cursor: not-allowed; font-size: 13px; font-weight: 600;">
+                        Expired
+                      </button>
+                    </td>
+                  </tr>
+                  
+                  <!-- OLSP2 Subject Row -->
+                  <tr style="border-bottom: 1px solid var(--border-color); transition: background-color 0.2s;">
+                    <td style="padding: 14px 18px;">
+                      <div style="font-weight: 600; color: var(--text-color); margin-bottom: 4px;">OLSP2</div>
+                      <div style="font-size: 13px; color: var(--gray);">Systems Project 2</div>
+                    </td>
+                    <td style="padding: 14px 18px;">
+                      <div style="font-size: 14px; color: var(--text-color);">LFAU311E078</div>
+                    </td>
+                    <td style="padding: 14px 18px;">
+                      <div style="font-size: 14px; color: var(--text-color);">Nov 13, 2025</div>
+                    </td>
+                    <td style="padding: 14px 18px; text-align: center;">
+                      <div style="background: rgba(255, 193, 7, 0.1); color: var(--warning); padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; display: inline-block;">
+                        <i class="fas fa-clock"></i> 6
+                      </div>
+                    </td>
+                    <td style="padding: 14px 18px; text-align: center;">
+                      <div style="background: rgba(255, 193, 7, 0.1); color: var(--warning); padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; display: inline-block;">
+                        Request Submitted
+                      </div>
+                    </td>
+                    <td style="padding: 14px 18px; text-align: center;">
+                      <button style="background: transparent; color: var(--primary); border: 1px solid var(--primary); padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; transition: all 0.3s ease;">
+                        <i class="fas fa-eye"></i> View Request
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+      */
+      
+      // No longer need to store initial right panel HTML - removed DOMContentLoaded listener
+      
+      window.showGradesReview = function showGradesReview() {
+        // Remove active from all content sections
         document.querySelectorAll('.grades-review-step-content').forEach(content => content.classList.remove('active'));
+        // Remove active from all sidebar buttons
         document.querySelectorAll('.grades-review-step').forEach(step => step.classList.remove('grades-active'));
         document.getElementById('grades-review-step-1').classList.add('active');
         document.getElementById('grades-step-1').classList.add('grades-active');
       }
       
-      function showIncCompletion() {
+      window.showIncCompletion = function showIncCompletion() {
+        // Remove active from all content sections
         document.querySelectorAll('.grades-review-step-content').forEach(content => content.classList.remove('active'));
+        // Remove active from all sidebar buttons
         document.querySelectorAll('.grades-review-step').forEach(step => step.classList.remove('grades-active'));
-        document.getElementById('grades-review-step-2').classList.add('active');
-        document.getElementById('grades-step-2').classList.add('grades-active');
+        
+        // Show INC completion content div
+        const incContent = document.getElementById('grades-review-step-2');
+        const incButton = document.getElementById('grades-step-2');
+        
+        if (incContent) {
+          incContent.classList.add('active');
+        }
+        if (incButton) {
+          incButton.classList.add('grades-active');
+        }
+      }
+      
+      // INC Subject Detail Panel Functions
+      window.showIncSubjectDetail = function(subjectCode) {
+        const detailsPanel = document.getElementById('inc-subject-details');
+        const subjects = {
+          'OLIM2': {
+            code: 'OLIM2',
+            name: 'Integrative Programming 2',
+            section: 'LFAU311E078',
+            faculty: 'Engr. Arnold Reyes',
+            examDate: 'Nov 10, 2025',
+            incPosted: 'Nov 11, 2025',
+            deadline: 'Nov 20, 2025',
+            daysLeft: '3',
+            status: 'Open',
+            statusBadge: 'INC - Open',
+            statusColor: '#2196F3',
+            buttonText: 'Start INC Completion',
+            buttonDisabled: false
+          },
+          'OLSIA1': {
+            code: 'OLSIA1',
+            name: 'Systems Integration & Architecture',
+            section: 'LFAU311E078',
+            faculty: 'Engr. Maria Santos',
+            examDate: 'Nov 03, 2025',
+            incPosted: 'Nov 04, 2025',
+            deadline: 'Nov 13, 2025',
+            daysLeft: '0',
+            status: 'Expired',
+            statusBadge: 'Expired',
+            statusColor: '#9e9e9e',
+            buttonText: 'Expired',
+            buttonDisabled: true
+          },
+          'OLSP2': {
+            code: 'OLSP2',
+            name: 'Systems Project 2',
+            section: 'LFAU311E078',
+            faculty: 'Engr. John Cruz',
+            examDate: 'Nov 13, 2025',
+            incPosted: 'Nov 14, 2025',
+            deadline: 'Nov 23, 2025',
+            daysLeft: '6',
+            status: 'Request Submitted',
+            statusBadge: 'Request Submitted',
+            statusColor: '#2196F3',
+            buttonText: 'View Request',
+            buttonDisabled: false
+          }
+        };
+        
+        const subject = subjects[subjectCode];
+        if (subject) {
+          detailsPanel.innerHTML = `
+            <!-- INC COMPLETION REQUEST Header -->
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
+                <div style="flex: 1;">
+                    <p style="font-size: 11px; color: var(--gray); margin: 0 0 6px 0; font-weight: 600; letter-spacing: 0.5px;">INC COMPLETION REQUEST</p>
+                    <h2 style="font-size: 16px; font-weight: 700; margin: 0; color: var(--text-color);">${subject.code} · ${subject.name} · ${subject.section}</h2>
+                </div>
+                <div style="background: ${subject.statusColor === '#2196F3' ? 'rgba(33, 150, 243, 0.1)' : 'rgba(158, 158, 158, 0.1)'}; color: ${subject.statusColor}; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; white-space: nowrap;">
+                    ${subject.statusBadge}
+                </div>
+            </div>
+
+            <!-- Subject Info Box -->
+            <div style="background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 8px; padding: 15px; margin-bottom: 20px;">
+                <div style="display: grid; gap: 10px;">
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="font-size: 13px; color: var(--gray); font-weight: 500;">Faculty:</span>
+                        <span style="font-size: 13px; color: var(--text-color); font-weight: 600;">${subject.faculty}</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="font-size: 13px; color: var(--gray); font-weight: 500;">Final exam date:</span>
+                        <span style="font-size: 13px; color: var(--text-color); font-weight: 600;">${subject.examDate}</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="font-size: 13px; color: var(--gray); font-weight: 500;">INC posted:</span>
+                        <span style="font-size: 13px; color: var(--text-color); font-weight: 600;">${subject.incPosted}</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="font-size: 13px; color: var(--gray); font-weight: 500;">Deadline (10 days):</span>
+                        <span style="font-size: 13px; color: var(--text-color); font-weight: 600;">${subject.deadline}</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding-top: 8px; border-top: 1px solid var(--border-color);">
+                        <span style="font-size: 14px; color: var(--text-color); font-weight: 700;">Days left:</span>
+                        <span style="font-size: 14px; color: ${subject.statusColor}; font-weight: 700;">${subject.daysLeft}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 1 - Request special final exam -->
+            <div style="margin-bottom: 20px;">
+                <h3 style="font-size: 14px; font-weight: 700; color: var(--text-color); margin: 0 0 10px 0;">Step 1 — Request special final exam</h3>
+                
+                <label style="display: block; font-size: 13px; color: var(--text-color); font-weight: 600; margin-bottom: 8px;">Preferred date for special exam</label>
+                <input type="date" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 6px; background: var(--card-bg); color: var(--text-color); font-size: 13px; margin-bottom: 15px;" placeholder="mm/dd/yyyy">
+                
+                <label style="display: block; font-size: 13px; color: var(--text-color); font-weight: 600; margin-bottom: 8px;">Short explanation (optional)</label>
+                <textarea style="width: 100%; min-height: 80px; padding: 10px; border: 1px solid var(--border-color); border-radius: 6px; background: var(--card-bg); color: var(--text-color); font-size: 13px; resize: vertical; font-family: inherit;" placeholder="Example: Absent due to medical reason, see attached documents."></textarea>
+            </div>
+
+            <!-- Step 2 - 15% deduction preview -->
+            <div style="margin-bottom: 20px;">
+                <h3 style="font-size: 14px; font-weight: 700; color: var(--text-color); margin: 0 0 6px 0;">Step 2 — 15% deduction preview (for your reference only)</h3>
+                <p style="font-size: 12px; color: var(--gray); margin: 0 0 10px 0;">Enter possible special exam score (0–100):</p>
+                
+                <input type="number" min="0" max="100" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 6px; background: var(--card-bg); color: var(--text-color); font-size: 13px; margin-bottom: 10px;">
+                
+                <div style="background: var(--bg-color); padding: 10px; border-radius: 6px; margin-bottom: 8px;">
+                    <p style="font-size: 12px; color: var(--gray); margin: 0;">Net score after 15% deduction: <strong style="color: var(--text-color);">—</strong></p>
+                </div>
+                
+                <p style="font-size: 11px; color: var(--gray); margin: 0; line-height: 1.5;">Formula: net = raw × <strong style="color: var(--text-color);">0.85</strong>. Your instructor will still compute the final grade using the official grading formula.</p>
+            </div>
+
+            <!-- Confirmation Checkbox -->
+            <div style="margin-bottom: 20px;">
+                <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-size: 12px; color: var(--text-color); line-height: 1.5;">
+                    <input type="checkbox" style="width: 16px; height: 16px; margin-top: 2px; accent-color: var(--primary); flex-shrink: 0;">
+                    <span>I understand that this INC completion request must be started within 10 days from the final exam date, and my special exam score will be computed with a 15% deduction before grade processing.</span>
+                </label>
+            </div>
+
+            <!-- Footer Note -->
+            <p style="font-size: 11px; color: var(--gray); margin: 0 0 15px 0; line-height: 1.5;">Once submitted, your instructor and Academic Affairs will be notified.</p>
+
+            <!-- Submit Button -->
+            <button ${subject.buttonDisabled ? 'disabled' : ''} style="width: 100%; background: ${subject.buttonDisabled ? '#9e9e9e' : '#2196F3'}; color: white; border: none; padding: 12px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: ${subject.buttonDisabled ? 'not-allowed' : 'pointer'}; transition: all 0.3s;" ${!subject.buttonDisabled ? `onmouseover="this.style.background='#1976D2'" onmouseout="this.style.background='#2196F3'"` : ''}>
+                ${subject.buttonText}
+            </button>
+                <button style="background: transparent; color: var(--primary); border: 1px solid var(--primary); padding: 10px; border-radius: 6px; cursor: pointer; font-size: 11px; font-weight: 600; transition: all 0.3s; display: flex; align-items: center; justify-content: center; gap: 6px;" onmouseover="this.style.background='rgba(138, 27, 49, 0.1)'" onmouseout="this.style.background='transparent'">
+                    <i class="fas fa-comments"></i>
+                    Message Instructor
+                </button>
+            </div>
+          `;
+        }
       }
 
       // Grade Concern Details Functionality
